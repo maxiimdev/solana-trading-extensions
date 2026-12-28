@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Influencer Cockpit</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">PRIVATE DEVICE / SHARED VPS</p>
+      <h1>Influencer <span>Cockpit</span></h1>
+    </div>
+    <div class="connection" id="connection" data-state="offline">
+      <i aria-hidden="true"></i><span id="connectionLabel">OFFLINE</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="signal-rail" aria-labelledby="railTitle">
+      <div class="rail-head">
+        <div>
+          <p class="section-kicker">ПОСЛЕДНЯЯ КОНВЕРГЕНЦИЯ</p>
+          <h2 id="railTitle">Поток ждёт пару</h2>
+        </div>
+        <time id="railTime">—</time>
+      </div>
+      <div class="rail-track" aria-label="Маршрут сигнала">
+        <div class="rail-node"><b>01</b><span id="railWalletA">инфл A</span></div>
+        <div class="rail-line"><em id="railWindow">— сек</em></div>
+        <div class="rail-node"><b>02</b><span id="railWalletB">инфл B</span></div>
+        <div class="rail-arrow" aria-hidden="true">→</div>
+        <div class="rail-node rail-result"><b id="railTier">WAIT</b><span id="railAction">нет сигнала</span></div>
+      </div>
+      <a class="mint-link" id="railLink" href="#" target="_blank" rel="noreferrer" hidden>
+        <span id="railMint"></span><strong>Открыть Axiom ↗</strong>
+      </a>
+    </section>
+
+    <section class="signal-stack" aria-labelledby="signalStackTitle">
+      <div class="section-title compact">
+        <div><p class="section-kicker">LIVE SIGNAL STACK</p><h2 id="signalStackTitle">Последние монеты</h2></div>
+        <span class="stack-count" id="signalStackCount">0</span>
+      </div>
+      <ol id="recentSignalList"><li class="empty">Сигналов в расширении пока нет</li></ol>
+    </section>
+
+    <section class="status-strip" aria-label="Состояние сессии">
+      <div><span>BOT</span><b id="botState">STOP</b></div>
+      <div><span>HELIUS</span><b id="heliusState">—</b></div>
+      <div><span>CREDITS</span><b id="creditsState">0 / 0</b></div>
+      <div><span>POSITION</span><b id="positionState">FLAT</b></div>
+    </section>
+
+    <section class="control-deck" aria-labelledby="sessionTitle">
+      <div class="section-title">
+        <div><p class="section-kicker">СЕССИЯ</p><h2 id="sessionTitle">Управление потоком</h2></div>
+        <span class="session-clock" id="sessionClock">00:00:00</span>
+      </div>
+      <div class="control-row">
+        <button class="button primary" id="startButton" type="button">▶ Запустить</button>
+        <button class="button" id="stopButton" type="button">■ Остановить</button>
+        <button class="button icon-button" id="restartButton" type="button" aria-label="Перезапустить">↻</button>
+      </div>
+      <p class="system-note" id="systemNote">Пульт ещё не получил состояние.</p>
+    </section>
+
+    <section class="routing" aria-labelledby="routingTitle">
+      <div class="section-title compact">
+        <div><p class="section-kicker">ROUTING</p><h2 id="routingTitle">Что показывать и что покупать</h2></div>
+        <span class="dirty-mark" id="dirtyMark" hidden>ЧЕРНОВИК</span>
+      </div>
+
+      <div class="route-grid">
+        <label>
+          <span>Трекер / вкладки</span>
+          <select id="trackerMode">
+            <option>Загрузка…</option>
+          </select>
+        </label>
+        <label>
+          <span>Авто-BUY</span>
+          <select id="executionMode">
+            <option>Загрузка…</option>
+          </select>
+          <small class="tracker-only-hint" id="trackerOnlyHint" hidden>Без покупок · signer не запускается</small>
+        </label>
+      </div>
+
+      <div class="window-grid">
+        <label><span>Окно трекера</span><input id="trackerWindow" type="number" min="250" max="30000" step="250"><em>ms</em></label>
+        <label><span>Окно BUY</span><input id="executionWindow" type="number" min="250" max="30000" step="250"><em>ms</em></label>
+      </div>
+    </section>
+
+    <section class="groups" aria-labelledby="groupsTitle">
+      <div class="section-title compact">
+        <div><p class="section-kicker">IDENTITY REGISTRY</p><h2 id="groupsTitle">Кошельки и свои группы</h2></div>
+        <button class="text-button" id="importButton" type="button">Импорт Axiom</button>
+        <input id="importFile" type="file" accept=".json,.txt,application/json" hidden>
+      </div>
+      <div class="group-toolbar">
+        <select id="groupSelect"></select>
+        <button class="button icon-button" id="newGroupButton" type="button" title="Новая группа">＋</button>
+      </div>
+      <input id="identitySearch" class="identity-search" type="search" placeholder="Поиск имени или адреса…">
+      <div class="group-copy">
+        <input id="groupName" type="text" maxlength="80" placeholder="Название группы">
+        <textarea id="groupDescription" maxlength="300" placeholder="Описание: что это за группа и зачем"></textarea>
+      </div>
+      <div class="identity-summary"><b id="identityCount">0 выбрано</b><span id="registryCount">—</span></div>
+      <div class="identity-list" id="identityList"></div>
+      <div class="group-actions">
+        <button class="button" id="saveGroupButton" type="button">Сохранить группу</button>
+        <button class="button danger" id="deleteGroupButton" type="button">Удалить</button>
+      </div>
+      <p class="system-note">Один инфл с несколькими адресами считается одной личностью. Сигнал группы — две разные личности из неё.</p>
+    </section>
+
+    <section class="risk" aria-labelledby="riskTitle">
+      <div class="section-title compact">
+        <div><p class="section-kicker">RISK CONTRACT</p><h2 id="riskTitle">Профиль и защита</h2></div>
+        <span class="lock-state" id="lockState">LOCKED</span>
+      </div>
+      <label class="profile-select"><span>Кошелёк-профиль</span><select id="profileId"></select></label>
+      <div class="risk-grid">
+        <label><span>Размер</span><div><input id="buySize" type="number" min="0.0001" max="1" step="0.0001"><em>SOL</em></div></label>
+        <label><span>Стоп от fill</span><div><input id="stopPercent" type="number" min="-95" max="-1" step="1"><em>%</em></div></label>
+        <label><span>Выход автопокупки</span><select id="autoExitMode"><option value="SAFE">SAFE · hard stop</option><option value="SAFE_B1">SAFE + B1</option></select></label>
+        <label><span>Take по cap</span><div><input id="takeMarketCap" type="number" min="100" max="410.88" step="1" placeholder="выкл"><em>SOL</em></div></label>
+      </div>
+      <p class="system-note">SAFE + B1: hard stop действует всегда; после +5% включается frozen slowdown/wait2. Использует те же executable-котировки, что и обычный стоп, без отдельного потока всего рынка.</p>
+      <label class="profile-select"><span>Лимит Helius на сессию</span><div class="suffix-input"><input id="creditCap" type="number" min="1000" max="100000" step="1000"><em>credits</em></div></label>
+      <div class="toggles">
+        <label><input id="openAxiom" type="checkbox"><span>Открывать Axiom</span></label>
+        <label><input id="soundEnabled" type="checkbox"><span>Звук сигнала</span></label>
+        <label><input id="sellOnMigration" type="checkbox"><span>Продать через PumpSwap при миграции</span></label>
+      </div>
+      <div class="authorization" id="authorization" data-state="locked">
+        <b id="authorizationTitle">Проверяю контракт…</b>
+        <span id="authorizationText">Live применится только к подписанному DUST-профилю.</span>
+      </div>
+      <button class="button save" id="saveButton" type="button">Сохранить конфигурацию</button>
+      <button class="button primary save authorize-button" id="authorizeButton" type="button">Разрешить этот live-контракт</button>
+    </section>
+
+    <section class="guardian" aria-labelledby="guardianTitle">
+      <div class="section-title compact">
+        <div><p class="section-kicker">AXIOM POSITION GUARDIAN</p><h2 id="guardianTitle">Ручной вход под защитой</h2></div>
+        <span class="guardian-state" id="guardianState">OFF</span>
+      </div>
+      <label class="guardian-enable"><input id="guardianEnabled" type="checkbox"><span>Показывать и разрешить 🛡 Guarded Buy в Axiom</span></label>
+      <div class="risk-grid guardian-grid">
+        <label><span>Режим</span><select id="guardianMode"><option value="SAFE">SAFE</option><option value="IMPULSE">IMPULSE / B1</option></select></label>
+        <label><span>Размер ручного BUY</span><div><input id="guardianBuySize" type="number" min="0.0001" max="0.1" step="0.0001"><em>SOL</em></div></label>
+        <label><span>Hard stop executable</span><div><input id="guardianStopPercent" type="number" min="-95" max="-1" step="1"><em>%</em></div></label>
+        <label><span>История перед входом</span><div><input id="guardianHistorySeconds" type="number" min="0" max="30" step="1"><em>sec</em></div></label>
+        <label><span>Макс. history tx</span><div><input id="guardianHistoryMaxTransactions" type="number" min="0" max="500" step="10"><em>tx</em></div></label>
+        <label><span>Кредиты / позиция</span><div><input id="guardianPositionCreditCap" type="number" min="100" max="100000" step="100"><em>cr</em></div></label>
+      </div>
+      <label class="profile-select"><span>Дневной Guardian-потолок</span><div class="suffix-input"><input id="guardianDailyCreditCap" type="number" min="1000" max="1000000" step="1000"><em>credits</em></div></label>
+      <p class="system-note">Поток включается только для открытых Guarded-позиций. Hard stop работает по исполнимой цене; flow-потолок не отключает защитные котировки. V1: deterministic price-B1, flow-модель подключается только после shadow-проверки.</p>
+    </section>
+
+    <section class="position" id="positionPanel" aria-labelledby="positionTitle" hidden>
+      <div class="section-title compact">
+        <div><p class="section-kicker">OPEN POSITIONS</p><h2 id="positionTitle">Позиции под контролем</h2></div>
+        <b class="position-return" id="positionCount">0</b>
+      </div>
+      <div class="position-list" id="positionList"></div>
+    </section>
+
+    <section class="tape" aria-labelledby="tapeTitle">
+      <div class="section-title compact">
+        <div><p class="section-kicker">AUDIT TAPE</p><h2 id="tapeTitle">Сигналы и исполнение</h2></div>
+        <button class="text-button" id="refreshButton" type="button">Обновить</button>
+      </div>
+      <ol id="eventList"><li class="empty">Событий пока нет</li></ol>
+    </section>
+
+    <details class="setup" id="activationPanel" open>
+      <summary id="activationSummary">Приватная активация устройства</summary>
+      <label id="activationCodeRow"><span>Одноразовый код</span><input id="bridgeToken" type="password" autocomplete="off" placeholder="IFT1-…"></label>
+      <label id="deviceLabelRow"><span>Имя этого устройства</span><input id="deviceLabel" type="text" maxlength="80" placeholder="Chrome друга"></label>
+      <button class="button" id="connectButton" type="button">Активировать этот Chrome</button>
+      <p id="activationHelp">Код сгорает после первой активации. Ключ устройства, ключ кошелька и Helius API не входят в ZIP.</p>
+    </details>
+  </main>
+
+  <dialog id="authorizeDialog">
+    <form method="dialog">
+      <p class="section-kicker">OWNER LIVE CONFIRMATION</p>
+      <h2>Разрешить именно эти настройки?</h2>
+      <pre id="contractPreview"></pre>
+      <p>После подтверждения кнопка запуска применит этот режим, группу, окно, размер и стоп. Любое последующее изменение снова потребует подтверждения.</p>
+      <div class="dialog-actions">
+        <button class="button" value="cancel">Отмена</button>
+        <button class="button primary" id="confirmAuthorizeButton" value="default">Разрешить live</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

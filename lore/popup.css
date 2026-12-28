@@ -1,0 +1,80 @@
+/* The toolbar popup: the same LORE language as the panel on the terminal. */
+@font-face { font-family: "LORE Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "LORE Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
+:root { --ink: #0B0B0E; --line: rgba(255,255,255,.08); --bone: #EDEDF0; --text: #D6D6DC; --ash: #8E8E98; --violet: #5218B2; --violet-hi: #9B7CF0; --up: #3ECF8E; --down: #F0616D;
+  --e: cubic-bezier(.16,1,.3,1); color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--text); }
+body { width: 320px; font: 400 13px/1.5 "LORE Geist", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(82,24,178,.55); color: #fff; }
+.pp { padding: 16px 16px 14px; background: radial-gradient(120% 70% at 50% -10%, rgba(82,24,178,.16), transparent 60%); animation: in .3s var(--e) both; }
+@keyframes in { from { opacity: 0; transform: translateY(4px); } }
+
+.pp-head { display: flex; align-items: center; justify-content: space-between; }
+.pp-id { display: flex; align-items: center; gap: 10px; }
+.pp-mark { width: 30px; height: 30px; fill: var(--bone); overflow: visible; }
+.pp-mark path { animation: look 2.4s var(--e) 1 both; }
+.pp-mark path:nth-child(2), .pp-mark path:nth-child(5) { animation-delay: .12s; }
+.pp-mark path:nth-child(1), .pp-mark path:nth-child(6) { animation-delay: .24s; }
+@keyframes look { 0% { opacity: .2; } 50%, 100% { opacity: 1; } }
+.pp-name { font: 600 16px/1 "LORE Geist", sans-serif; letter-spacing: .16em; color: var(--bone); }
+
+/* switches */
+.pp-switch, .pp-row { position: relative; }
+.pp-switch { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.pp-switch-label { font: 500 12px/1 "LORE Geist", sans-serif; color: var(--ash); }
+input[role="switch"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pp-track { position: relative; flex: none; width: 34px; height: 20px; border-radius: 999px; background: rgba(255,255,255,.1); transition: background-color .2s var(--e); }
+.pp-track i { position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--bone); transition: transform .22s var(--e); }
+input[role="switch"]:checked + .pp-track { background: var(--violet); }
+input[role="switch"]:checked + .pp-track i { transform: translateX(14px); }
+input[role="switch"]:focus-visible + .pp-track { outline: 2px solid var(--violet-hi); outline-offset: 2px; }
+.pp-off .pp-terms, .pp-off .pp-set, .pp-off .pp-lead { opacity: .4; pointer-events: none; }
+
+.pp-lead { margin: 14px 0 0; color: var(--text); font-size: 13px; line-height: 1.5; transition: opacity .2s; }
+
+/* the terminals LORE works on */
+.pp-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; transition: opacity .2s; }
+.pp-terms a { display: grid; gap: 4px; padding: 11px 12px; border-radius: 12px; background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px var(--line); color: var(--bone); text-decoration: none;
+  transition: background-color .15s var(--e), box-shadow .15s var(--e), transform .15s var(--e); }
+.pp-terms a:hover { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.pp-terms a:active { transform: scale(.98); }
+.pp-terms a:focus-visible { outline: 2px solid var(--violet-hi); outline-offset: 2px; }
+.pp-terms b { font: 600 13.5px/1.1 "LORE Geist", sans-serif; }
+.pp-terms span { font: 400 11.5px/1.2 "LORE Geist Mono", monospace; color: var(--ash); }
+
+/* settings */
+.pp-set { margin-top: 14px; border-top: 1px solid var(--line); transition: opacity .2s; }
+.pp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.pp-row > span:first-child { color: var(--bone); font-weight: 500; }
+.pp-seg { display: flex; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.05); }
+.pp-set select { max-width: 205px; border:1px solid var(--line); border-radius:8px; background:#17171c; color:var(--bone); padding:7px 8px; font:12px "LORE Geist",sans-serif; }
+.pp-seg button { border: 0; padding: 6px 10px; border-radius: 7px; background: transparent; color: var(--ash); font: 500 12px/1 "LORE Geist", sans-serif; cursor: pointer; transition: background-color .15s, color .15s; }
+.pp-seg button[aria-checked="true"] { background: rgba(255,255,255,.11); color: var(--bone); }
+.pp-seg button:focus-visible { outline: 2px solid var(--violet-hi); outline-offset: 1px; }
+
+.pp-access { display:grid; gap:7px; margin-top:14px; }
+.pp-access label { color:var(--bone); font-weight:500; }
+.pp-access select { width:100%; border:1px solid var(--line); border-radius:8px; background:#17171c; color:var(--bone); padding:8px; font:12px "LORE Geist",sans-serif; }
+.pp-access-row { display:flex; gap:6px; }
+.pp-access input { min-width:0; flex:1; border:1px solid var(--line); border-radius:8px; background:rgba(255,255,255,.04); color:var(--bone); padding:8px; font:12px "LORE Geist Mono",monospace; }
+.pp-access input:focus { outline:1px solid var(--violet-hi); }
+.pp-access button { border:1px solid var(--line); border-radius:8px; background:rgba(255,255,255,.1); color:var(--bone); padding:8px 12px; font:500 12px "LORE Geist",sans-serif; cursor:pointer; }
+.pp-access p { margin:0; font-size:11px; color:var(--ash); }
+
+/* the agent status */
+.pp-agent { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; font-size: 12.5px; color: var(--text); }
+.pp-agent i { flex: none; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: var(--ash); }
+.pp-agent[data-state="up"] i { background: var(--up); }
+.pp-agent[data-state="down"] i, .pp-agent[data-state="workerDown"] i { background: var(--down); }
+.pp-agent[data-state="checking"] i { animation: beat 1.1s var(--e) infinite; }
+.pp-agent code { font: 500 11.5px/1 "LORE Geist Mono", monospace; color: var(--bone); }
+@keyframes beat { 50% { opacity: .3; } }
+.pp-data-note { margin: 10px 0 0; font-size: 11px; line-height: 1.45; color: var(--ash); }
+.pp-data-note a { color: #C4B7F3; text-decoration: underline; text-underline-offset: 2px; }
+.pp-data-note a:focus-visible { outline: 2px solid var(--violet-hi); outline-offset: 2px; }
+
+.pp-foot { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ash); }
+#version { font-family: "LORE Geist Mono", monospace; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

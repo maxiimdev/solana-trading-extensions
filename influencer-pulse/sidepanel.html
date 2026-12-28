@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Influencer Pulse V2</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <div class="brand-line"><h1>Influencer Pulse</h1><span class="version">V2</span></div>
+          <p id="rosterCount">105 identities <b>·</b> 107 wallets</p>
+        </div>
+      </div>
+      <div id="connectionPill" class="connection sync">SYNC</div>
+    </header>
+
+    <button id="trackerPower" class="tracker-power" type="button" aria-pressed="true">Остановить трекер</button>
+
+    <section class="health-grid" aria-label="System health">
+      <div class="health-card"><span>FEED</span><strong id="feedStatus">SYNC</strong></div>
+      <div class="health-card"><span>ENTRIES</span><strong id="entryStatus">SYNC</strong></div>
+    </section>
+
+    <section class="card roster-card">
+      <div class="card-head"><div><span class="eyebrow">TRACKED WALLETS</span><h2>Список кошельков</h2></div><button id="rosterToggle" type="button" class="roster-button">Обновить кошельки</button></div>
+      <p id="rosterState" class="roster-state">Счётчик покупок ведётся с момента подключения</p>
+      <div id="rosterEditor" class="roster-editor" hidden>
+        <label for="rosterInput">Вставьте полный JSON-массив из Axiom</label>
+        <textarea id="rosterInput" spellcheck="false" placeholder='[{"trackedWalletAddress":"...","name":"...","emoji":"..."}]'></textarea>
+        <label for="rosterFile" class="roster-file-label">Или выберите JSON/TXT-файл с тем же списком</label>
+        <input id="rosterFile" type="file" accept=".json,.txt,application/json,text/plain">
+        <p>Новый список полностью заменит старый. В локальном режиме Axiom покупатели различаются по имени в Trades; одинаковые имена считаются одним.</p>
+        <div class="roster-actions"><button id="rosterCancel" type="button" class="ghost">Отмена</button><button id="rosterApply" type="button" class="roster-button">Заменить список</button></div>
+        <p id="rosterError" class="roster-error" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="card master-card">
+      <div class="setting-row">
+        <div><h2>Influencer Pulse</h2><p>Включить или полностью выключить подсветку и сигналы на Axiom</p></div>
+        <label class="switch"><input id="enabled" type="checkbox"><span></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Только монеты с INF</strong><p>Скрыть карточки без INF; скорость и источник одинаковы в обоих режимах</p></div>
+        <label class="switch"><input id="filterEntriesOnly" type="checkbox"><span></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Индивидуальность монеты</strong><p>Зелёный / жёлтый / красный marker по истории имени и картинки. Выключите для максимальной скорости DEV Radar.</p></div>
+        <label class="switch"><input id="individualityEnabled" type="checkbox"><span></span></label>
+      </div>
+    </section>
+
+    <section class="card accent-cyan">
+      <div class="card-head"><div><span class="eyebrow">DEVELOPER</span><h2>История дева</h2></div><span class="dot cyan"></span></div>
+      <div class="setting-row">
+        <div><strong>Подсветка дева</strong><p>Синий: каждая из последних 1–3 монет достигла порога. Тёмно-синий: предыдущая монета мигрировала.</p></div>
+        <label class="switch"><input id="devEnabled" type="checkbox"><span></span></label>
+      </div>
+      <div class="chip-grid">
+        <label><span>ПИК КАПИТАЛИЗАЦИИ, $</span><input id="minPeakMarketCapUsd" type="number" min="1" max="10000000" step="1000"></label>
+        <div class="health-card"><span>ИСТОРИЯ</span><strong id="devStatus">SYNC</strong></div>
+      </div>
+      <p class="hint" id="devReason">Ожидаем подтверждённую историю запусков дева</p>
+      <p class="hint" id="devQuote">Курс SOL: ожидание Axiom</p>
+    </section>
+
+    <section class="card accent-amber">
+      <div class="card-head"><div><span class="eyebrow">INFLUENCER</span><h2>Wallet convergence</h2></div><span class="dot amber"></span></div>
+      <div class="setting-row" id="singleEntryToggleRow">
+        <div><strong>First BUY</strong><p>Alert on first tracked identity</p></div>
+        <label class="switch"><input id="singleEntryEnabled" type="checkbox"><span></span></label>
+      </div>
+      <label class="open-mode-row" for="selectedWalletAddress"><span>Следить за кошельком</span>
+        <select id="selectedWalletAddress">
+          <option value="">Все кошельки · конвергенция</option>
+        </select>
+      </label>
+      <p class="hint" id="singleWalletHint">Выбери один адрес: конвергенция отключится, и Axiom будет открываться при его покупке.</p>
+      <div class="setting-row" id="convergenceToggleRow">
+        <div><strong>Convergence</strong><p>Distinct identities inside the window</p></div>
+        <label class="switch"><input id="convergenceEnabled" type="checkbox"><span></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong id="openSignalTitle">Открывать монету при конвергенции</strong><p id="openSignalDescription">Один переход Axiom при срабатывании сигнала</p></div>
+        <label class="switch"><input id="openConvergenceTab" type="checkbox"><span></span></label>
+      </div>
+      <label class="open-mode-row" for="convergenceOpenMode"><span>Открывать в</span>
+        <select id="convergenceOpenMode">
+          <option value="NEW_TAB">Новой вкладке</option>
+          <option value="CURRENT_TAB">Текущей вкладке Pulse</option>
+        </select>
+      </label>
+      <div class="chip-grid" id="convergenceThresholds">
+        <label><span>People</span><input id="minDistinctIdentities" type="number" min="2" max="20"></label>
+        <label><span>Window</span><div class="input-unit"><input id="windowSec" type="number" min=".1" max="60" step=".1"><i>sec</i></div></label>
+      </div>
+      <div class="convergence-actions"><button id="applyConvergence" type="button">Применить параметры</button><span id="convergenceState" role="status">—</span></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div><span class="eyebrow">SOUND / ALERTS</span><h2>Notifications</h2></div></div>
+      <div class="sound-grid">
+        <div class="sound-item"><span><b>First BUY</b><small>Amber signal</small></span><span class="sound-controls"><button id="previewSingleSound" type="button" aria-label="Прослушать звук первой покупки" title="Прослушать">▶</button><label class="switch"><input id="singleSound" type="checkbox"><span></span></label></span></div>
+        <div class="sound-item"><span><b>Convergence</b><small>Multi-wallet signal</small></span><span class="sound-controls"><button id="previewConvergenceSound" type="button" aria-label="Прослушать звук конвергенции" title="Прослушать">▶</button><label class="switch"><input id="convergenceSound" type="checkbox"><span></span></label></span></div>
+      </div>
+    </section>
+
+    <section class="signals-section">
+      <div class="section-head"><div><span class="eyebrow">RECENT SIGNALS</span><h2>Live activity</h2></div><button id="clear" class="ghost">Clear</button></div>
+      <div id="signals" class="signals"></div>
+    </section>
+
+    <details class="advanced">
+      <summary>Advanced / Diagnostics <span>›</span></summary>
+      <div class="advanced-body">
+        <div class="diagnostic-line"><span>Source</span><b id="sourceName">Axiom Trades · local</b></div>
+      </div>
+    </details>
+
+    <footer><span id="saveState">Saved</span><span>READ ONLY · NO SEND</span></footer>
+  </main>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

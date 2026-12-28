@@ -1,0 +1,25 @@
+.ipv2-wallet-quality {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-left: 3px;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: -0.1px;
+  color: rgb(var(--text-secondary, 200 201 209));
+  opacity: 0.92;
+}
+
+.ipv2-wallet-quality[hidden] {
+  display: none !important;
+}
+
+.ipv2-wallet-quality.ipv2-wallet-quality-gold {
+  color: #d8b64c;
+  font-weight: 650;
+  opacity: 1;
+}

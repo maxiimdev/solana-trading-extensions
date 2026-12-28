@@ -1,0 +1,9 @@
+{
+  "schema_version": "influencer_private_extension_v1",
+  "edition": "friend",
+  "websocket_url": "wss://relay.example.com/influencer-private",
+  "principal_hint": "friend",
+  "contains_wallet_secret": false,
+  "contains_helius_key": false,
+  "activation_required": true
+}

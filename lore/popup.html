@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LORE</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main class="pp">
+  <header class="pp-head">
+    <div class="pp-id">
+      <svg class="pp-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M23 37Q50-6 77 37Q50 4 23 37Z"/><path d="M18 44Q50 2 82 44Q50 14 18 44Z"/><path d="M15 50Q50 14 85 50Q50 31 15 50Z"/>
+        <path d="M15 50Q50 86 85 50Q50 69 15 50Z"/><path d="M18 56Q50 98 82 56Q50 86 18 56Z"/><path d="M23 63Q50 106 77 63Q50 96 23 63Z"/>
+        <circle cx="50" cy="50" r="6"/>
+      </svg>
+      <span class="pp-name">LORE</span>
+    </div>
+    <label class="pp-switch" title="Turn LORE on or off">
+      <span class="pp-switch-label" data-t="on">On</span>
+      <input type="checkbox" id="enabled" role="switch" checked>
+      <span class="pp-track" aria-hidden="true"><i></i></span>
+    </label>
+  </header>
+
+  <p class="pp-lead" data-t="lead">Open a coin on your terminal. LORE appears on its page and explains the story behind it.</p>
+
+  <nav class="pp-terms" aria-label="Terminals">
+    <a href="https://axiom.trade/" target="_blank" rel="noopener"><b>Axiom</b><span>axiom.trade</span></a>
+    <a href="https://gmgn.ai/" target="_blank" rel="noopener"><b>GMGN</b><span>gmgn.ai</span></a>
+    <a href="https://trade.padre.gg/" target="_blank" rel="noopener"><b>Padre</b><span>trade.padre.gg</span></a>
+    <a href="https://terminal.pump.fun/" target="_blank" rel="noopener"><b>pump.fun</b><span>terminal.pump.fun</span></a>
+  </nav>
+
+  <section class="pp-set" aria-label="Settings">
+    <div class="pp-row">
+      <span data-t="language">Language</span>
+      <select id="languageMode" aria-label="Output language">
+        <option value="auto">Auto · browser language</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="tr">Türkçe</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ar">العربية</option>
+        <option value="uk">Українська</option>
+        <option value="pl">Polski</option>
+      </select>
+    </div>
+    <label class="pp-row">
+      <span data-t="translate">Translate source posts</span>
+      <input type="checkbox" id="translate" role="switch">
+      <span class="pp-track" aria-hidden="true"><i></i></span>
+    </label>
+  </section>
+
+  <div class="pp-agent" id="agent" data-state="checking"><i aria-hidden="true"></i><span id="agentText">Checking the agent…</span></div>
+  <p class="pp-data-note"><span data-t="dataUse">When you request analysis, public token details, linked posts and your optional questions are sent to LORE’s server and AI provider.</span> <a href="https://api.example.com/privacy" target="_blank" rel="noopener noreferrer" data-t="privacy">Privacy policy</a></p>
+
+  <footer class="pp-foot"><span id="version"></span><span data-t="foot">Explains, never advises.</span></footer>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

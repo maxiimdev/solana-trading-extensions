@@ -1,0 +1,83 @@
+{
+  "manifest_version": 3,
+  "name": "Influencer Pulse V2",
+  "version": "2.4.7",
+  "description": "Unified read-only Axiom Pulse extension with direct influencer feed, Narrative Copilot, DEV and Individuality.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://axiom.trade/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://www.google.com/search*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Influencer Pulse V2"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://axiom.trade/*"
+      ],
+      "js": [
+        "wallet-quality-core.js",
+        "wallet-quality-page-bridge.js",
+        "axiom-direct-feed-bridge.js",
+        "narrative-page-bridge.js",
+        "individuality-page-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://axiom.trade/*"
+      ],
+      "js": [
+        "individuality-core.js",
+        "narrative-collector.js",
+        "narrative-ui.js",
+        "inline-translator.js",
+        "wallet-quality.js",
+        "content-script.js"
+      ],
+      "css": [
+        "content.css",
+        "narrative-ui.css",
+        "inline-translator.css",
+        "wallet-quality.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "x-research.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.google.com/search*"
+      ],
+      "js": [
+        "web-search.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

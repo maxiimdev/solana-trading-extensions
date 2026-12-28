@@ -1,0 +1,45 @@
+{
+  "schema_version": "influencer_tracker_v2_4",
+  "mode": "ANY2_ALL39",
+  "rule": {
+    "minimum_distinct_identities": 2,
+    "window_ms": 5000,
+    "anchor": "first_buy_of_each_identity_per_mint_then_actual_second_identity",
+    "open_once_per_mint": true,
+    "upgrade_without_second_tab": false,
+    "state_ttl_seconds": 1800
+  },
+  "notification": {
+    "axiom_url_template": "https://axiom.trade/t/{mint}",
+    "browser_app": "AUTO_CHROME"
+  },
+  "transport": {
+    "mode": "filtered_transaction_subscribe",
+    "commitment": "processed",
+    "helius_host": "mainnet.helius-rpc.com",
+    "max_runtime_seconds": 36000,
+    "max_credits": 5000,
+    "stats_every_seconds": 30,
+    "startup_guard_seconds": 60,
+    "startup_guard_bytes": 1000000,
+    "startup_guard_notifications": 500
+  },
+  "tiers": [
+    {
+      "name": "ANY2",
+      "label": "ANY 2 OF 39",
+      "max_development_rank": 39,
+      "priority": 1,
+      "sound_path": "/System/Library/Sounds/Hero.aiff"
+    }
+  ],
+  "roster": {
+    "path": "roster_any2_all39.csv",
+    "sha256": "cf3dbb81bb06d8af49687ef52f9a4cb196e5a03e09e3c122f2e789c3af426d0b",
+    "expected_addresses": 41,
+    "expected_identities": 39,
+    "cluster_addresses_are_one_identity": true,
+    "korean_addresses_are_one_identity": true,
+    "import_contract": "demo roster: generated addresses, same shape as a real export"
+  }
+}

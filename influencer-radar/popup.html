@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Influencer Radar</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">SOLANA · READ-ONLY</p>
+          <h1>Influencer<br><i>Pulse</i></h1>
+        </div>
+        <div class="pulse-mark" aria-hidden="true"><span></span><b></b></div>
+      </header>
+
+      <section class="control-strip" aria-live="polite">
+        <div id="statusCard" class="status-copy">
+          <span id="statusDot" class="status-dot"></span>
+          <div><strong id="statusText">Остановлен</strong><p id="statusDetail">Нажми Start</p></div>
+        </div>
+        <button id="primaryButton" class="primary" type="button">Start</button>
+      </section>
+
+      <details class="mode-panel">
+        <summary><span>Режим сигнала</span><b id="modeSummary">ANY 2 / 152 · 30 SEC</b></summary>
+        <fieldset id="modePicker" class="modes">
+          <legend class="sr-only">Режим сигнала</legend>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="ANY2_UNIFIED" checked>
+            <span><b>Any 2</b><small>Любые 2 личности из 152 за 30 секунд</small></span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="ANY2_UNLIMITED">
+            <span><b>Any 2 · без лимита</b><small>Любые 2 в одном mint за сессию</small></span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="ALL_TOPS">
+            <span><b>All tops</b><small>Quality · Balanced · Active</small></span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="TOP10_SINGLE">
+            <span><b>Top 10 single</b><small>Первый BUY любого из топ-10</small></span>
+          </label>
+        </fieldset>
+      </details>
+
+      <details class="mode-panel">
+        <summary><span>Открытие Axiom</span><b id="navigationSummary">СОСЕДНЯЯ ВКЛАДКА</b></summary>
+        <fieldset id="navigationPicker" class="modes">
+          <legend class="sr-only">Куда открыть Axiom</legend>
+          <label class="mode-option">
+            <input type="radio" name="navigationMode" value="ADJACENT_TAB" checked>
+            <span><b>Соседняя вкладка</b><small>Откроет Axiom справа от активной</small></span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="navigationMode" value="CURRENT_TAB">
+            <span><b>Заменить текущую</b><small>Поменяет ссылку в активной вкладке</small></span>
+          </label>
+        </fieldset>
+      </details>
+
+      <div class="metrics" aria-label="Статистика сессии">
+        <div><strong id="buyCount">0</strong><span>BUY</span></div>
+        <div><strong id="signalCount">0</strong><span>SIGNALS</span></div>
+        <div><strong id="navigationCount">0</strong><span>OPENED</span></div>
+      </div>
+
+      <section class="signal-section" aria-labelledby="signalHeading">
+        <div class="section-head">
+          <div><span class="section-index">01</span><h2 id="signalHeading">Сигналы</h2></div>
+          <button id="clearButton" class="text-button" type="button">Очистить</button>
+        </div>
+        <p id="navigationHint" class="section-hint">Сигнал откроет Axiom в соседней вкладке. Нажми строку, чтобы открыть снова.</p>
+        <div id="emptyState" class="empty-state">
+          <span>NO PULSE YET</span>
+          <p>История появится здесь и не откроет вкладку сама.</p>
+        </div>
+        <div id="signalList" class="signal-list" aria-live="polite"></div>
+      </section>
+
+      <footer>
+        <span>2 DISTINCT IDENTITIES</span>
+        <button id="soundButton" class="sound-test" type="button">Test sound</button>
+      </footer>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+// Demo labels. Import your own Axiom roster in the panel to replace them.
+export const DEFAULT_LABELS = [
+  "Wallet 001",
+  "Wallet 002",
+  "Wallet 003",
+  "Wallet 004",
+  "Wallet 005",
+  "Wallet 006",
+  "Wallet 007",
+  "Wallet 008",
+  "Wallet 009",
+  "Wallet 010",
+  "Wallet 011",
+  "Wallet 012",
+  "Wallet 013",
+  "Wallet 014",
+  "Wallet 015",
+  "Wallet 016",
+  "Wallet 017",
+  "Wallet 018",
+  "Wallet 019",
+  "Wallet 020",
+];

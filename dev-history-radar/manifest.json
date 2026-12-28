@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Dev History Radar",
+  "version": "0.1.1",
+  "description": "Read-only Pump launch signals from a developer's last five coins.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Dev History Radar"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' wss://solana-rpc.publicnode.com wss://solana.publicnode.com;"
+  }
+}

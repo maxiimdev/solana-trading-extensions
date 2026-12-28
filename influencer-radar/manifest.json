@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Influencer Radar",
+  "version": "1.6.2",
+  "description": "Read-only Solana influencer signals in Chrome's full-height Side Panel.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "offscreen",
+    "sidePanel",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://relay.example.com/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Influencer Radar"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' wss://relay.example.com;"
+  }
+}

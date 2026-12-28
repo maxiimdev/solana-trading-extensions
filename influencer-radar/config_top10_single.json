@@ -1,0 +1,119 @@
+{
+  "schema_version": "influencer_tracker_v2_4",
+  "mode": "TOP10_SINGLE",
+  "rule": {
+    "minimum_distinct_identities": 1,
+    "window_ms": 5000,
+    "anchor": "first_tracked_top10_buy_per_mint",
+    "open_once_per_mint": true,
+    "upgrade_without_second_tab": false,
+    "state_ttl_seconds": 1800
+  },
+  "notification": {
+    "axiom_url_template": "https://axiom.trade/t/{mint}",
+    "browser_app": "AUTO_CHROME"
+  },
+  "transport": {
+    "mode": "filtered_transaction_subscribe",
+    "commitment": "processed",
+    "helius_host": "mainnet.helius-rpc.com",
+    "max_runtime_seconds": 36000,
+    "max_credits": 5000,
+    "stats_every_seconds": 30,
+    "startup_guard_seconds": 60,
+    "startup_guard_bytes": 1000000,
+    "startup_guard_notifications": 500
+  },
+  "tiers": [
+    {
+      "name": "TOP10_SINGLE",
+      "label": "ANY 1 OF TOP 10",
+      "max_development_rank": 10,
+      "priority": 1,
+      "sound_path": "/System/Library/Sounds/Hero.aiff"
+    }
+  ],
+  "identities": [
+    {
+      "identity": "demo_009",
+      "label": "Wallet 009",
+      "development_rank": 1,
+      "addresses": [
+        "EUecJp2FcRLnbrkiVrfQmKxLGd5sNqBTR15xkGHik3m1"
+      ]
+    },
+    {
+      "identity": "demo_031",
+      "label": "Wallet 031",
+      "development_rank": 2,
+      "addresses": [
+        "ETq8vSXcJgrhz4w9ML8QGx4XaiPk8JSeBjgCctTrBFjG"
+      ]
+    },
+    {
+      "identity": "demo_025",
+      "label": "Wallet 025",
+      "development_rank": 3,
+      "addresses": [
+        "EXLPXScmtVexu62VdfKWXhXU7qXxzb6D2HttdPPmiRy2",
+        "EUHmC3xCHmxgZDvSKbRBVJAfWCF2VygMv73zKS8oPNwy"
+      ]
+    },
+    {
+      "identity": "demo_030",
+      "label": "Wallet 030",
+      "development_rank": 4,
+      "addresses": [
+        "EXaG3RTWMjuWJV5jCrkbrzTGZA2A5VjeYm7z3RjVaMBg"
+      ]
+    },
+    {
+      "identity": "demo_004",
+      "label": "Wallet 004",
+      "development_rank": 5,
+      "addresses": [
+        "EWfELEz9VH8NqjP7bfo1Wy58X6LpC1fUJD5Q6TUt7JTc"
+      ]
+    },
+    {
+      "identity": "demo_028",
+      "label": "Wallet 028",
+      "development_rank": 6,
+      "addresses": [
+        "EVBkeVQt4smc7Dn2mZhjJD4TAXwUcJpMCLTCdw8utK7d"
+      ]
+    },
+    {
+      "identity": "demo_027",
+      "label": "Wallet 027",
+      "development_rank": 7,
+      "addresses": [
+        "EVwLxC12o3YFWQwGb6ah91DhHCdudH8EDejYBq9Xf8GA"
+      ]
+    },
+    {
+      "identity": "demo_001",
+      "label": "Wallet 001",
+      "development_rank": 8,
+      "addresses": [
+        "EU1S54ZsaKWEA4sqhigHyigDhzURwSiwzaV1b21rSSU8"
+      ]
+    },
+    {
+      "identity": "demo_034",
+      "label": "Wallet 034",
+      "development_rank": 9,
+      "addresses": [
+        "EVRjRt7D2zehu4WXDcdx8QFzHivLfN9Yqa1aqzPiFptE"
+      ]
+    },
+    {
+      "identity": "demo_013",
+      "label": "Wallet 013",
+      "development_rank": 10,
+      "addresses": [
+        "EVDDGGD9SbfRE13E4Z6zs74ZPg6LSoM8ZqN8wwpnt8Z5"
+      ]
+    }
+  ]
+}

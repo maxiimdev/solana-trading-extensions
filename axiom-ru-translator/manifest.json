@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Axiom RU Translator Lite",
+  "version": "1.0.0",
+  "description": "Fast Russian translation for Axiom tweet popups, trending posts and callouts. Google Translate only.",
+  "host_permissions": [
+    "https://axiom.trade/*",
+    "https://translate.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "Axiom RU Translator Lite"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://axiom.trade/*"],
+      "js": ["inline-translator.js"],
+      "css": ["inline-translator.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

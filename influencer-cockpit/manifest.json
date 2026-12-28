@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Influencer Cockpit Private",
+  "version": "3.2.6",
+  "description": "Device-bound private tracker with auto-BUY SAFE+B1 protection and optional Axiom Guarded Buy.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabs", "storage", "offscreen", "sidePanel"],
+  "host_permissions": [
+    "wss://relay.example.com/*",
+    "https://axiom.trade/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://axiom.trade/*"],
+      "js": ["axiom-guardian.js"],
+      "css": ["axiom-guardian.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Open Influencer Cockpit"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}
